@@ -6,16 +6,18 @@ import { Search } from "lucide-react";
 
 export function FilterBar() {
   const [filters, setFilters] = useAtom(restaurantFiltersAtom);
-
   const [localSearch, setLocalSearch] = useState(filters.q || "");
 
   useEffect(() => {
     const timer = setTimeout(() => {
       if (filters.q !== localSearch) {
-        setFilters((prev) => ({ ...prev, q: localSearch }));
+        setFilters((prev) => ({ 
+          ...prev, 
+          q: localSearch, 
+          page: 1
+        }));
       }
     }, 500);
-
     return () => clearTimeout(timer);
   }, [localSearch, setFilters, filters.q]);
 

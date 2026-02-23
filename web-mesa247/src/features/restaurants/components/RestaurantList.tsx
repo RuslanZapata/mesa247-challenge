@@ -1,13 +1,19 @@
-import { useAtomValue } from "jotai";
-import { restaurantFiltersAtom } from '../store/filtersAtom';
+import { useAtom } from "jotai";
+import { restaurantFiltersAtom } from "../store/filtersAtom";
 import { useRestaurants } from "../hooks/useRestaurants";
 import { RestaurantCard } from "./RestaurantCard";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { Card } from "@/shared/ui/card";
+import { Button } from "@/shared/ui/button";
 
 export function RestaurantList() {
-  const filters = useAtomValue(restaurantFiltersAtom);
+  const [filters, setFilters] = useAtom(restaurantFiltersAtom);
   const { data, isLoading, isError, error } = useRestaurants(filters);
+
+  const handlePageChange = (newPage: number) => {
+    setFilters((prev) => ({ ...prev, page: newPage }));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   if (isLoading) {
     return (
@@ -56,10 +62,36 @@ export function RestaurantList() {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {data.data.map((restaurant) => (
-        <RestaurantCard key={restaurant.id} restaurant={restaurant} />
-      ))}
+    <div className="space-y-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {data.data.map((restaurant) => (
+          <RestaurantCard key={restaurant.id} restaurant={restaurant} />
+        ))}
+      </div>
+
+      {data.totalPages > 1 && (
+        <div className="flex justify-center items-center gap-4 pt-4">
+          <Button
+            variant="outline"
+            disabled={filters.page === 1}
+            onClick={() => handlePageChange((filters.page || 1) - 1)}
+          >
+            Anterior
+          </Button>
+
+          <span className="text-sm font-medium">
+            Página {data.page} de {data.totalPages}
+          </span>
+
+          <Button
+            variant="outline"
+            disabled={filters.page === data.totalPages}
+            onClick={() => handlePageChange((filters.page || 1) + 1)}
+          >
+            Siguiente
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
