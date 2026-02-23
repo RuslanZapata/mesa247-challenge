@@ -4,10 +4,13 @@ import { useRestaurants } from '../hooks/useRestaurants';
 import { RestaurantCard } from './RestaurantCard';
 import { listStyles as styles } from '../styles/listStyles';
 import { theme } from '@/src/shared/theme';
+import { FilterBar } from './FilterBar';
+import { useAtomValue } from 'jotai';
+import { restaurantFiltersAtom } from '../store/filtersAtom';
 
 export function RestaurantList() {
-  // Por ahora filtros vacíos, luego conectaremos Jotai
-  const { data, isLoading, isError, error, refetch } = useRestaurants({});
+  const filters = useAtomValue(restaurantFiltersAtom);
+  const { data, isLoading, isError, error, refetch } = useRestaurants(filters);
 
   if (isLoading) {
     return (
@@ -33,14 +36,11 @@ export function RestaurantList() {
       <FlatList
         data={data?.data}
         keyExtractor={(item) => item.id}
+        ListHeaderComponent={<FilterBar />} 
         renderItem={({ item }) => (
-          <RestaurantCard 
-            restaurant={item} 
-            onPress={() => console.log('Navegar a:', item.id)} 
-          />
+          <RestaurantCard restaurant={item} />
         )}
         contentContainerStyle={styles.listContent}
-        // Pull to refresh: funcionalidad nativa muy valorada en retos
         onRefresh={refetch}
         refreshing={isLoading}
       />

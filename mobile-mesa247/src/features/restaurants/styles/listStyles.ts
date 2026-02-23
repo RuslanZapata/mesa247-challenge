@@ -8,7 +8,7 @@ export const listStyles = StyleSheet.create({
   },
   listContent: {
     padding: theme.spacing.lg,
-    paddingBottom: theme.spacing.lg * 2, // Espacio extra al final para scroll
+    paddingTop: 0,
   },
   center: {
     flex: 1,

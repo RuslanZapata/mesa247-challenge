@@ -11,7 +11,6 @@ interface Props {
 }
 
 export function RestaurantCard({ restaurant, onPress }: Props) {
-  // Lógica de estilos dinámicos (colores de estado)
   const badgeStyle = [
     styles.badge,
     { backgroundColor: restaurant.isOpenNow ? theme.colors.status.openBg : theme.colors.status.closedBg }

@@ -6,7 +6,7 @@ export default function TabLayout() {
   return (
     <Tabs screenOptions={{
       tabBarActiveTintColor: theme.colors.primary,
-      headerShown: true, // Aquí sí queremos ver el título de la pantalla actual
+      headerShown: true,
     }}>
       <Tabs.Screen
         name="index"
@@ -15,7 +15,6 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => <Utensils size={24} color={color} />,
         }}
       />
-      {/* Aquí podrías tener otra tab de "Favoritos" o "Búsqueda" */}
     </Tabs>
   );
 }
