@@ -1,10 +1,13 @@
-import { useRestaurants } from '../hooks/useRestaurants';
-import { RestaurantCard } from './RestaurantCard';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Card } from '@/shared/ui/card';
+import { useAtomValue } from "jotai";
+import { restaurantFiltersAtom } from '../store/filtersAtom';
+import { useRestaurants } from "../hooks/useRestaurants";
+import { RestaurantCard } from "./RestaurantCard";
+import { Skeleton } from "@/shared/ui/skeleton";
+import { Card } from "@/shared/ui/card";
 
 export function RestaurantList() {
-  const { data, isLoading, isError, error } = useRestaurants({});
+  const filters = useAtomValue(restaurantFiltersAtom);
+  const { data, isLoading, isError, error } = useRestaurants(filters);
 
   if (isLoading) {
     return (
@@ -16,14 +19,14 @@ export function RestaurantList() {
                 <Skeleton className="h-6 w-3/5" />
                 <Skeleton className="h-5 w-16 rounded-full" />
               </div>
-              <Skeleton className="h-4 w-1/3 mt-1" /> 
+              <Skeleton className="h-4 w-1/3 mt-1" />
             </div>
-            
+
             <div className="flex flex-col gap-3">
               <Skeleton className="h-4 w-1/4" />
-              <Skeleton className="h-4 w-2/5" /> 
-              <Skeleton className="h-4 w-1/3" /> 
-              
+              <Skeleton className="h-4 w-2/5" />
+              <Skeleton className="h-4 w-1/3" />
+
               <div className="flex gap-2 mt-2">
                 <Skeleton className="h-5 w-16 rounded-full" />
                 <Skeleton className="h-5 w-20 rounded-full" />
@@ -45,7 +48,11 @@ export function RestaurantList() {
   }
 
   if (!data || data.data.length === 0) {
-    return <div className="text-center py-10 text-gray-500">No se encontraron restaurantes.</div>;
+    return (
+      <div className="text-center py-10 text-gray-500">
+        No se encontraron restaurantes.
+      </div>
+    );
   }
 
   return (

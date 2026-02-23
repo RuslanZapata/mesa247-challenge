@@ -1,3 +1,4 @@
+import { FilterBar } from '@/features/restaurants/components/FilterBar';
 import { RestaurantList } from '@/features/restaurants/components/RestaurantList';
 
 export function Home() {
@@ -13,7 +14,7 @@ export function Home() {
       </div>
       
       {/* Aquí irá la barra de búsqueda y filtros en el siguiente paso */}
-      
+      <FilterBar />
       <RestaurantList />
     </main>
   );
