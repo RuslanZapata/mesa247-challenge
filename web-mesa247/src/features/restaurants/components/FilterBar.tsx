@@ -3,6 +3,7 @@ import { useAtom } from "jotai";
 import { restaurantFiltersAtom } from "../store/filtersAtom";
 import { Input } from "@/shared/ui/input";
 import { Search } from "lucide-react";
+import { analytics } from "@/shared/lib/analytics";
 
 export function FilterBar() {
   const [filters, setFilters] = useAtom(restaurantFiltersAtom);
@@ -16,6 +17,7 @@ export function FilterBar() {
           q: localSearch, 
           page: 1
         }));
+        analytics.track('SearchPerformed', { query: localSearch });
       }
     }, 500);
     return () => clearTimeout(timer);
@@ -26,6 +28,8 @@ export function FilterBar() {
   };
 
   const toggleOpenNow = () => {
+    const newValue = !filters.filters?.isOpenNow;
+    analytics.track('FilterApplied', { filter: 'isOpenNow', value: newValue });
     setFilters((prev) => ({
       ...prev,
       filters: {
